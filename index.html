@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocity & Infinite Banking: Pay Off Debt and Build Wealth Fast</title>
+<meta name="description" content="A readable guide to combining velocity banking and infinite banking into a wealth flywheel.">
+<style>
+:root{
+  --bg1:#030a1f;--bg2:#08183f;--bg3:#0f2d6b;
+  --text:#e6eeff;--muted:#a9bbe0;--accent:#5ab0ff;--accent2:#7c5cff;
+  --card:rgba(255,255,255,.06);--line:rgba(140,180,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--text);line-height:1.75;font-size:18px;
+  background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%) fixed;
+  min-height:100vh;overflow-x:hidden;
+}
+.bg-glow{position:fixed;border-radius:50%;filter:blur(110px);opacity:.35;z-index:-1;pointer-events:none}
+.g1{width:480px;height:480px;background:#2b6cff;top:-120px;right:-100px}
+.g2{width:420px;height:420px;background:#6a3dff;bottom:-120px;left:-120px;opacity:.25}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+.nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(18px,5vw,56px);background:rgba(3,10,31,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;transition:.2s}
+.nav nav a:hover,.nav nav a.on{color:#fff;background:rgba(90,176,255,.16)}
+
+main{max-width:880px;margin:0 auto;padding:0 22px}
+.hero{padding:90px 0 60px;text-align:center}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);
+  border:1px solid var(--line);padding:5px 14px;border-radius:99px;background:rgba(90,176,255,.08)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.12;margin:22px 0;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#6fc0ff,#9b86ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:640px;margin:0 auto}
+.hero-cta{display:flex;gap:14px;justify-content:center;margin:34px 0;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:99px;text-decoration:none;font-weight:600;color:#fff;
+  background:linear-gradient(90deg,#2f80ff,#6a4dff);box-shadow:0 8px 28px rgba(60,120,255,.4);transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(60,120,255,.55)}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 16px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:34px;color:#fff}
+.stat span{font-size:14px;color:var(--muted);line-height:1.4;display:block}
+
+.section{position:relative;margin:26px 0;padding:42px clamp(22px,5vw,48px);border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,20,.35)}
+.num{position:absolute;top:18px;right:26px;font-size:64px;font-weight:800;line-height:1;color:rgba(120,170,255,.12)}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px;letter-spacing:-.5px}
+h3{font-size:19px;margin-bottom:4px}
+.section p{color:#cfdcf7}
+strong{color:#fff}
+.ts{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;
+  padding:4px 12px;border:1px solid var(--line);border-radius:99px;transition:.2s}
+.ts:hover{background:rgba(90,176,255,.15)}
+
+.wheel{max-width:360px;margin:30px auto 0}
+.wheel svg{width:100%;height:auto}
+.ring{transform-origin:200px 200px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node circle{fill:#0d2255;stroke:var(--accent);stroke-width:2}
+.node text{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
+.node text.s{font-size:9px;font-weight:400;fill:var(--muted)}
+.core{fill:#fff;font-size:17px;font-weight:800;text-anchor:middle}
+
+.tl{list-style:none;margin-top:30px;border-left:2px solid var(--line);padding-left:26px}
+.tl li{position:relative;margin-bottom:28px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.tl li::before{content:"";position:absolute;left:-35px;top:8px;width:16px;height:16px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 0 5px rgba(90,176,255,.18)}
+.tl .y{min-width:96px;font-weight:700;color:var(--accent)}
+.tl p{margin:0}
+
+.checks{display:grid;gap:12px;margin-top:24px}
+.check{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);transition:.2s;color:#dbe6ff}
+.check:hover{background:rgba(90,176,255,.1)}
+.check input{display:none}
+.box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--accent);position:relative;transition:.2s}
+.check input:checked + .box{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+.check input:checked + .box::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700}
+.result{margin-top:18px;font-weight:600;color:var(--accent)!important;min-height:1.6em}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(90,176,255,.5)}
+.ic{font-size:30px;margin-bottom:8px}
+.card p{font-size:16px;line-height:1.55}
+
+.note{margin:30px 0 60px;padding:22px 26px;border-left:3px solid var(--accent2);background:rgba(124,92,255,.08);border-radius:0 16px 16px 0;
+  font-size:15px;color:var(--muted)}
+.note .src{margin-top:10px}
+.note a{color:var(--accent)}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:700px){.nav nav{display:none}body{font-size:17px}.num{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+<div class="progress"><span id="bar"></span></div>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="dot"></span>Wealth Flywheel</a>
+  <nav id="menu">
+    <a href="#velocity">Velocity</a>
+    <a href="#infinite">Infinite</a>
+    <a href="#flywheel">Flywheel</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#qualify">Qualify</a>
+    <a href="#start">Start</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Business · Finance</p>
+    <h1>How to Use <em>Velocity</em> and <em>Infinite Banking</em> to Pay Off Debt and Build Wealth Fast</h1>
+    <p class="lead">Two strategies, one system: use credit to crush your mortgage, then turn the freed-up cash flow into a private banking engine that pays you.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#velocity">Start reading</a>
+      <a class="btn ghost" href="https://www.youtube.com/watch?v=t60SgI1ANeA" target="_blank" rel="noopener">Watch the video ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="200000" data-prefix="$">$200,000</b><span>policy cash value by year 10</span></div>
+      <div class="stat"><b>$3–5K</b><span>monthly passive income</span></div>
+      <div class="stat"><b data-count="5">5</b><span>years until cash flow moves to a policy</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="velocity">
+    <div class="num">01</div>
+    <h2>Velocity Banking</h2>
+    <p>Velocity banking uses a <strong>home equity line of credit (HELOC)</strong> to make large principal payments on a mortgage. Because interest is calculated on the principal, paying it down faster can save <strong>thousands of dollars in interest</strong> over the life of the loan.</p>
+    <a class="ts" href="https://www.youtube.com/watch?v=t60SgI1ANeA&t=105s" target="_blank" rel="noopener">▶ 01:45</a>
+  </section>
+
+  <section class="section" id="infinite">
+    <div class="num">02</div>
+    <h2>Infinite Banking</h2>
+    <p>Also called <strong>“bank on yourself,”</strong> infinite banking uses a specially designed <strong>whole life insurance policy</strong> as your own personal banking system. You borrow against the policy’s cash value and <strong>keep the profits</strong> that a bank would normally earn.</p>
+    <a class="ts" href="https://www.youtube.com/watch?v=t60SgI1ANeA&t=287s" target="_blank" rel="noopener">▶ 04:47</a>
+  </section>
+
+  <section class="section" id="flywheel">
+    <div class="num">03</div>
+    <h2>The Wealth Flywheel</h2>
+    <p>Combine both and they feed each other. Fast debt elimination from velocity banking <strong>supercharges</strong> the infinite banking policy. As the policy’s cash value grows, it can <strong>replace the HELOC</strong>, creating a self-sustaining system for wealth creation.</p>
+    <a class="ts" href="https://www.youtube.com/watch?v=t60SgI1ANeA&t=461s" target="_blank" rel="noopener">▶ 07:41</a>
+
+    <div class="wheel" aria-label="Flywheel diagram">
+      <svg viewBox="0 0 400 400" role="img">
+        <defs>
+          <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ab0ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fc7ff"/></marker>
+        </defs>
+        <circle class="ring" cx="200" cy="200" r="130" fill="none" stroke="url(#gr)" stroke-width="3" stroke-dasharray="6 10"/>
+        <path d="M200 70 A130 130 0 0 1 330 200" fill="none" stroke="#8fc7ff" stroke-width="3" marker-end="url(#ar)"/>
+        <path d="M330 200 A130 130 0 0 1 200 330" fill="none" stroke="#8fc7ff" stroke-width="3" marker-end="url(#ar)"/>
+        <path d="M200 330 A130 130 0 0 1 70 200" fill="none" stroke="#8fc7ff" stroke-width="3" marker-end="url(#ar)"/>
+        <path d="M70 200 A130 130 0 0 1 200 70" fill="none" stroke="#8fc7ff" stroke-width="3" marker-end="url(#ar)"/>
+        <g class="node"><circle cx="200" cy="70" r="40"/><text x="200" y="66">HELOC</text><text x="200" y="82" class="s">pays down</text></g>
+        <g class="node"><circle cx="330" cy="200" r="40"/><text x="330" y="196">Debt</text><text x="330" y="212" class="s">gone fast</text></g>
+        <g class="node"><circle cx="200" cy="330" r="40"/><text x="200" y="326">Policy</text><text x="200" y="342" class="s">supercharged</text></g>
+        <g class="node"><circle cx="70" cy="200" r="40"/><text x="70" y="196">Cash</text><text x="70" y="212" class="s">value grows</text></g>
+        <text x="200" y="198" class="core">Wealth</text><text x="200" y="220" class="core">Flywheel</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section" id="timeline">
+    <div class="num">04</div>
+    <h2>What the Timeline Looks Like</h2>
+    <p>The strategy plays out over a decade: first eliminate debt, then redirect that freed cash flow into the policy.</p>
+    <a class="ts" href="https://www.youtube.com/watch?v=t60SgI1ANeA&t=628s" target="_blank" rel="noopener">▶ 10:28</a>
+    <ol class="tl">
+      <li><span class="y">Years 1–5</span><div><h3>Eliminate debt with velocity banking</h3><p>Use the HELOC to make large principal payments and cut interest.</p></div></li>
+      <li><span class="y">Year 5</span><div><h3>Redirect cash flow into a policy</h3><p>Money once spent on debt now funds your infinite banking policy.</p></div></li>
+      <li><span class="y">Year 10</span><div><h3>$200,000 in cash value</h3><p>The policy generates <strong>$3,000 to $5,000 a month</strong> in passive income.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section" id="qualify">
+    <div class="num">05</div>
+    <h2>Do You Qualify?</h2>
+    <p>These strategies work best if you meet all three benchmarks. Tick what applies to you.</p>
+    <a class="ts" href="https://www.youtube.com/watch?v=t60SgI1ANeA&t=683s" target="_blank" rel="noopener">▶ 11:23</a>
+    <div class="checks" data-key="qualify">
+      <label class="check"><input type="checkbox"><span class="box"></span><span><b>Income over $75,000</b> a year</span></label>
+      <label class="check"><input type="checkbox"><span class="box"></span><span><b>Positive cash flow</b> of over $1,000 a month</span></label>
+      <label class="check"><input type="checkbox"><span class="box"></span><span><b>Credit score</b> above 680</span></label>
+    </div>
+    <p class="result" id="res-qualify"></p>
+  </section>
+
+  <section class="section" id="start">
+    <div class="num">06</div>
+    <h2>Getting Started</h2>
+    <p>Lay the groundwork before you begin.</p>
+    <a class="ts" href="https://www.youtube.com/watch?v=t60SgI1ANeA&t=784s" target="_blank" rel="noopener">▶ 13:04</a>
+    <div class="cards">
+      <article class="card"><div class="ic">🛟</div><h3>Build an emergency fund</h3><p>Save <strong>3 to 6 months</strong> of expenses first.</p></article>
+      <article class="card"><div class="ic">📈</div><h3>Have a monthly surplus</h3><p>You need a <strong>$1,000+</strong> surplus every month.</p></article>
+      <article class="card"><div class="ic">🤝</div><h3>Find the right professionals</h3><p>Work with a specialist who understands <strong>policy design</strong> for infinite banking.</p></article>
+    </div>
+    <div class="checks" data-key="start">
+      <label class="check"><input type="checkbox"><span class="box"></span><span>Emergency fund of 3–6 months</span></label>
+      <label class="check"><input type="checkbox"><span class="box"></span><span>$1,000+ monthly surplus</span></label>
+      <label class="check"><input type="checkbox"><span class="box"></span><span>Specialist in infinite banking policy design found</span></label>
+    </div>
+    <p class="result" id="res-start"></p>
+  </section>
+
+  <section class="note">
+    <p><strong>Note:</strong> This page summarizes a video for educational purposes. It is not financial advice. Borrowing against a home or a policy carries risk, so talk with a licensed professional before acting.</p>
+    <p class="src">Source: <a href="https://www.youtube.com/watch?v=t60SgI1ANeA" target="_blank" rel="noopener">How to Use Velocity and Infinite Banking to Pay-off Debt and Build Wealth Fast</a></p>
+  </section>
+</main>
+
+<footer>© Wealth Flywheel summary</footer>
+<script>
+// reading progress
+const bar = document.getElementById('bar');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+// scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll('.section,.stat,.card,.note').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+// active nav link
+const links = [...document.querySelectorAll('#menu a')];
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.section').forEach(s => so.observe(s));
+
+// checklists (saved locally)
+const msgs = {
+  qualify: n => n === 3 ? "You meet all three benchmarks. You’re a strong candidate." : `${n} of 3 benchmarks met.`,
+  start:   n => n === 3 ? "Foundation complete. You’re ready to begin." : `${n} of 3 steps ready.`
+};
+document.querySelectorAll('.checks').forEach(group => {
+  const key = 'bbd-' + group.dataset.key;
+  const boxes = [...group.querySelectorAll('input')];
+  const out = document.getElementById('res-' + group.dataset.key);
+  const saved = JSON.parse(localStorage.getItem(key) || '[]');
+  boxes.forEach((b, i) => b.checked = !!saved[i]);
+  const update = () => {
+    const n = boxes.filter(b => b.checked).length;
+    out.textContent = n ? msgs[group.dataset.key](n) : '';
+    localStorage.setItem(key, JSON.stringify(boxes.map(b => b.checked)));
+  };
+  boxes.forEach(b => b.addEventListener('change', update));
+  update();
+});
+</script>
+</body>
+</html>
